@@ -16,7 +16,7 @@
 <img width="600" alt="demo" src="https://github.com/MotionStudioCornell/JacksonDrone/assets/39002684/a02d9a09-542f-4bcd-b077-a0e7b1606db9">
 </p>
 
-# Build the "Mother Board"
+# 1. Build the "Mother Board"
 
 <p align="center">
 <img width="800" alt="P2-Schematics" src="https://github.com/MotionStudioCornell/BritneyDrone/blob/master/hardware/P2.svg?raw=true">
@@ -37,7 +37,7 @@ This is a relatively simple PCB; its main purpose is to connect the Pico with ot
 
 `TEST`: Does the Radio Receiver blink when the system is powered?
 
-# Connect the ESC and the "Mother Board"
+# 2. Connect the ESC and the "Mother Board"
 
 It is a little bit tricky to connect the two. But at the end of the day, you are connecting the four PWM control pins on the motherboard(`PWM_A`, `PWM_B`, `PWM_C`, `PWM_D`) to the ESC Pins (`MOTOR_1`,`MOTOR_2`,`MOTOR_3`,`MOTOR_4`). Plus the Power from the ESC (BAT+ and GND).
 
@@ -49,7 +49,7 @@ It is a little bit tricky to connect the two. But at the end of the day, you are
 `TEST`: Use the multimeter to check if the Pico VSYS across the GND pin is 3.3V.
 
 
-# Connect ESC and the Motors
+# 3. Connect ESC and the Motors
 
 <p align="center">
 <img width="500" alt="prob" src="https://github.com/MotionStudioCornell/JacksonDrone/assets/39002684/2fed7fc5-1880-4f81-9cff-dbb3a6334391">
