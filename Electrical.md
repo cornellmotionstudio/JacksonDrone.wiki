@@ -3,8 +3,12 @@
 * 1x Raspberry Pi Pico (W)
 * 1x MPU 9250/6500 IMU
 * 1x Radio Receiver (Happymodel EP2 RX)
-* 1x ESC
+* 1x ESC(and its accessaries)
 * 4x Motor
+* 4x Propeller
+* 2x 20 Pin Female Pinhead
+* 1x 10 Pin Female Pinhead
+
 
 ---
 
