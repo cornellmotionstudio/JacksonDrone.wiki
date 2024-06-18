@@ -6,6 +6,8 @@ You will mainly need the following parts printed. The drone can be built with th
 * 4x Guard Extension (optional)
 * 2x Guard (optional)
 
+---
+
 <p align="center">
 <img width="600" alt="Screenshot 2024-06-17 at 9 23 20 PM" src="https://github.com/MotionStudioCornell/JacksonDrone/assets/39002684/b619894c-2fd6-4080-b472-49205f318ff9">
 </p>
