@@ -1,5 +1,5 @@
 # Parts
-* 1x "The Mother Board" v0.1a
+* 1x "The Mother Board" PCB v0.1a
 * 1x Raspberry Pi Pico (W)
 * 1x MPU 9250/6500 IMU
 * 1x Radio Receiver (Happymodel EP2 RX)
