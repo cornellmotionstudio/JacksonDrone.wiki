@@ -9,7 +9,7 @@ This Wiki page will be the main gateway for people to learn how its software, ha
 
 # Contents (Read Order)
 
-You might need to understand how the software works to test if the electrical assembly is correct.
+(You might need to understand how the software works to test if the electrical assembly is correct.)
 
 1. [The Frame](https://github.com/MotionStudioCornell/JacksonDrone/wiki/The-Frame) The 3D Printable Frame (CAD, STL)
 2. [Electrical](https://github.com/MotionStudioCornell/JacksonDrone/wiki/Electrical) Electrical System / Connection
