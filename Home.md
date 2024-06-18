@@ -1,4 +1,4 @@
-# Welcome
+# Intro
 
 Jackson is the third drone of the Cornell Motion Studio and the successor of the [BritneyDrone](https://github.com/MotionStudioCornell/BritneyDrone). 
 
