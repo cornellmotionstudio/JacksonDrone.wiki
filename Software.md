@@ -374,6 +374,26 @@ int main()
 
 ```
 
+# Getting Started
+
+Clone the project
+```
+git clone https://github.com/MotionStudioCornell/JacksonDrone.git
+```
+
+Go to the software dir.
+```
+cd JacksonDrone && cd software
+```
+
+Build the project
+
+```
+./builder
+```
+
+
+
  
 
 
