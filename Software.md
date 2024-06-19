@@ -219,17 +219,96 @@ int main()
 ```
 # Demo Code
 
+In this section, we will talk about currently running code representing a minimalistic feedback controller.
+
+**State Estimation**
+
+The controller system has its own de-noise filter implemented, namely the "leaky filter."
+
+Which is a simple low-pass filter with one hyper-parameter $\alpha$. Its output can be expressed as:
+
+$$\text{output(t+1)}=\alpha * \text{input(t)} + (1-\alpha) * \text{ouput(t)}$$
+
+And we use it to do a simple low-pass for gyroscope and accelerometer data.
+
+With the gyroscope and accelerometer values denoised. We use complementary filters to estimate the drone's roll, pitch, and yaw.
+
+The specifications for complementary filters can be found on Hunter's website. However, we can only estimate the roll and pitch due to its limitations. Thus, yaw is just estimated by integrating the gyro z value. It is highly suggested to look into filters like Madgwick, which uses the magnetometer data(we have it, but it is not implemented in the IMU library)
 
 
+**State Control**
 
+We implement a simple PID controller, which can be orthogonalized into PID roll, PID pitch, and PID yaw control.
 
+Each of them is a 2D PID controller. 
 
+For roll, we are controlling the rpm of the left and right side propellers. 
 
+For pitch, we are controlling the rpm of the front and back side propellers. 
 
+For yaw, we are controlling the rpm of the diagonal propellers.
+
+What is worth noting is we can use the gyro readings directly as the values needed for the derivative term computation.
+
+An example to calculate the roll contribution to the final thrust:
+
+```
+  float roll_P = my_controller->Kp * (error.roll);
+  float roll_I = my_controller->Ki * (my_controller->integral_error.roll);
+  float roll_D = my_controller->Kd * (d_error.roll);
+
+  motor1 += -roll_P - roll_I - roll_D;
+  motor2 += -roll_P - roll_I - roll_D;
+
+  motor3 += roll_P + roll_I + roll_D;
+  motor4 += roll_P + roll_I + roll_D;
+```
 
 <p align="center">
 <img width="900" alt="fc" src="https://github.com/MotionStudioCornell/JacksonDrone/assets/39002684/dcb553ef-0629-4466-8bb1-fde7198eaa32">
 </p>
+
+
+## Leaky Low-Pass Filter Library
+
+**Related files:** `Filter/leaky_LP.h`, `Filter/leaky_LP.c`
+
+- leaky_init() takes in the struct and the alpha value and sets the struct
+
+- leaky_update() takes in the struct and the input and output array and computes the output
+
+### Example
+
+The following code shows how to setup the LP filter and filter IMU gyro and accelerometer data.
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include "pico/stdlib.h"
+#include "../lib/Filter/leaky_LP.h"
+
+static leaky_lp w_filter;
+static leaky_lp a_filter;
+
+int main()
+
+{
+  // Serial
+  stdio_init_all();
+
+  float wf[3];
+  float af[3];
+
+  //See the IMU library doc for imu.a and imu.w
+  leaky_update(&w_filter, imu.w, wf);
+  leaky_update(&a_filter, imu.a, af);
+
+}
+
+```
+
+
+
 
 
 
