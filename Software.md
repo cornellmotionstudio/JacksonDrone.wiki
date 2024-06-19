@@ -28,7 +28,7 @@ This value will be passed into the ESC library to operate the motors.
 
 ## PWM Electronic Speed Control (ESC) 
 
-**Related files:** `esc.h`, `esc.c`
+**Related files:** `ESC/esc.h`, `ESC/esc.c`
 
 As for our ESC, which is loaded with the BLHeli Based firmware([Datasheet](https://raw.githubusercontent.com/bitdump/BLHeli/master/BLHeli_32%20ARM/BLHeli_32%20manual%20ARM%20Rev32.x.pdf)), its control signal to the motors is represented by a three-phase voltage signal.
 
@@ -43,7 +43,7 @@ The ESC library consists of a struct `ESC` to store information and several func
 
 - `arm_motor()` initiates the arming sequence PWM to the ESC to start taking in motor control commands. In our case, it sends the 0% throttle(10% duty-cycle) PWM signal until two beeps are heard.
 
-- `motor_control()` takes in an `ESC` struct, a `percent_throttle` variable in `[0,1]`, and a `MOTOR_NUM` variable. It converts the throttle signal to the corresponding PWM signal and sends it to the desired motor.
+- `motor_control()` takes in an `ESC` struct, a `percent_throttle` variable in `[0, 100]`, and a `MOTOR_NUM` variable. It converts the throttle signal to the corresponding PWM signal and sends it to the desired motor.
 
 ### Example
 
