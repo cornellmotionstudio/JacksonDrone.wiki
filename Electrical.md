@@ -69,6 +69,8 @@ It is worth mentioning the direction of the propellers; the above shows one vali
 
 The PCB was developed in KiCAD, and the EDA project files are located [here](https://github.com/MotionStudioCornell/JacksonDrone/tree/master/hardware). 
 
+`Please make the PCB purple because it is cool. (no I was joking)`
+
 
 
 
