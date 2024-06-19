@@ -50,6 +50,9 @@ The ESC library consists of a struct `ESC` to store information and several func
 The following code calibrates the ESC, arms it, and makes each motor spin at 30%.
 
 ```
+#include <stdio.h>
+#include <stdlib.h>
+#include "pico/stdlib.h"
 #include "../lib/ESC/esc.h"
 
 // ESC const
@@ -94,6 +97,42 @@ int main()
 
 ## Radio Library
 
+**Related files:** `Radio/radio.h`, `ESC/radio.c`
+
+We are getting data from UART, and the data is presented under what's called the "CRSF" protocol, which is really not a well-documented protocol. Sometimes, when you are trying to figure out what happens when you push the joystick or some random button, you can print out the data in real-time and see what changes.
+
+We have a radio structure to store the necessary information. An interrupt handler automatically processes the new UART data into the struct(it uses uart1).
+
+- radio_setup() takes in the radio struct,  pin_rx, and pin_tx to setup the radio.
+
+radio_irq_handler() is an IQR handler that reads the UART data and stores them in a buffer. It then processes the buffer by extracting useful information(such as the joystick's position). You should take a look at the original code to see how to print out all the data.
+
+### Example
+The following code initializes the radio and sets up the IQR. And prints out the position of the left joystick in percentage.
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include "pico/stdlib.h"
+#include "hardware/uart.h"
+#include "hardware/irq.h"
+#include "../lib/Radio/radio.h"
+
+#define RADIO_TX 8
+#define RADIO_RX 9
+
+static radio rdo;
+
+int main()
+
+{
+  radio_setup(&rdo, RADIO_RX, RADIO_TX);
+  print(rdo.throttle);
+
+}
+
+```
+
 ## MPU9250 Inertia Measurement Unit (IMU) Library
 
 **Related files:** `MPU9250/mpu9250.h`, `MPU9250/mpu9250.c`
@@ -132,7 +171,21 @@ The MPU9250 library consists of a struct `mpu9250` to store sensor data(raw, bia
 The following code prints out the gyroscope and accelerometer data in the serial port.
 
 ```
+#include <stdio.h>
+#include <stdlib.h>
+#include "pico/stdlib.h"
 #include "../lib/MPU9250/mpu9250.h"
+
+// Connection
+// GPIO 4(pin 6)MISO / spi0_rx→ ADO on MPU9250 board
+// GPIO 5(pin 7)Chip select → NCS on MPU9250 board
+// GPIO 6(pin 9)SCK / spi0_sclk → SCL on MPU9250 board
+// GPIO 7(pin 10)MOSI / spi0_tx → SDA on MPU9250 board
+
+#define PIN_MISO 4
+#define PIN_CS 5
+#define PIN_SCK 6
+#define PIN_MOSI 7
 
 static mpu9250 imu;
 
