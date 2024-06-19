@@ -1,1 +1,1 @@
-Deemo Chen [[DMO.Page](https://DMO.page)] @ 2024 | Motion Studio
+[[Deemo Chen](https://DMO.page)] @ 2024 | Motion Studio
