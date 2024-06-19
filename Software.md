@@ -26,7 +26,7 @@ This value will be passed into the ESC library to operate the motors.
 
 # API Documentation
 
-## PWM Electronic Speed Control (ESC) 
+## PWM Electronic Speed Control (ESC) Library
 
 **Related files:** `ESC/esc.h`, `ESC/esc.c`
 
@@ -76,7 +76,7 @@ int main()
   //only needs to be done once with new batteries/motors
   //it makes a long sequence of beeps (check BLHeli Datasheet)
   cali_motor(&esc);
-  //arm the motor, so it can be commanded to spin
+  //arm the motor so it can be commanded to spin
   //it makes a lower tone beep followed by a higher tone beep
   arm_motor(&esc);
 
@@ -92,10 +92,78 @@ int main()
 ```
 
 
-## Radio
+## Radio Library
 
-## MPU9250 Inertia Measurement Unit (IMU)
+## MPU9250 Inertia Measurement Unit (IMU) Library
 
+**Related files:** `MPU9250/mpu9250.h`, `MPU9250/mpu9250.c`
+
+We chose the MPU9250 IMU for its SPI connection, which enables a higher data transmission frequency than a regular I2C protocol. This library is universal for any generic MPU9250s.
+
+**Data Sheet**: https://invensense.tdk.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf
+
+**Register Map**: https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-9250-Register-Map.pdf
+
+
+The MPU9250 library consists of a struct `mpu9250` to store sensor data(raw, bias, calibrated) and SPI pin.
+
+**Low-Level Functions:**
+
+- `cs_select()` clears the assembly with `nops` and actives the chip select pin
+
+- `cs_select()` clears the assembly with `nops` and deactivates the chip select pin
+
+- `read_registers()` is a helper function that uses SPI to read imu register values
+
+- `convert()` is a helper function that converts the raw sensor data from the register to correct data using the corresponding sensor sensitivity.
+
+**High-Level Functions:**
+
+- `mpu9250_setup()` takes a set of SPI pins and properly sets up. Then, it starts the SPI connection by sending reg `0x6B` data `0x01`.
+
+- `gyro_cal()` takes in a `buffer_size` variable, collects that many gyroscope data and calculates a bias by taking the average, then finally stores it in the `mpu9250` struct
+
+- `acc_cal()` takes in a `buffer_size` variable, collects that many accelerometer data and calculates a bias by taking the average, then finally stores it in the `mpu9250` struct
+
+- `mpu9250_update()` reads raw data from the register, converts it to correct data depending on the sensor sensitivity, and applies the offsets, finally stores it in the `mpu9250` struct.
+
+### Example
+
+The following code prints out the gyroscope and accelerometer data in the serial port.
+
+```
+#include "../lib/MPU9250/mpu9250.h"
+
+static mpu9250 imu;
+
+int main()
+
+{
+  // Serial
+  stdio_init_all();
+
+  //Set up the IMU and calibrate it.
+  mpu9250_setup(&imu, PIN_CS, PIN_MISO, PIN_SCK, PIN_MOSI);
+  printf("Calibrating Gyro....Keep it Still...\n");
+  gyro_cal(&imu, 50);
+  acc_cal(&imu, 50);
+  printf("Done. Offsets: w_x: %.5f, w_y:%.5f, w_z:%.5f \n", 
+  imu.w_offsets[0], imu.w_offsets[1], imu.w_offsets[2]);
+
+  while (1)
+  {
+
+    mpu9250_update(&imu);
+
+    printf("wx:%f, wy:%f, wz:%f, ax:%f, ay:%f, az:%f, \n",
+    imu.w[0], imu.w[1], imu.w[2],
+    imu.a[0], imu.a[1], imu.a[2]);
+   
+  }
+
+}
+
+```
 # Demo Code
 
 
