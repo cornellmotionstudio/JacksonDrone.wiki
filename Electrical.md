@@ -1,13 +1,12 @@
 # Parts
 * 1x "The Mother Board" PCB v0.1a
 * 1x Raspberry Pi Pico (W)
-* 1x MPU 9250/6500 IMU
-* 1x Radio Receiver (Happymodel EP2 RX)
-* 1x ESC(and its accessories)
-* 4x Motor
-* 4x Propeller
-* 2x 20 Pin Female Pinhead
-* 1x 10 Pin Female Pinhead
+* 1x MPU 9250/6500 IMU: [Amazon Link](https://www.amazon.com/dp/B01I1J0Z7Y?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* 1x Radio Receiver: [Amazon Link](https://www.amazon.com/Happymodel-2-4GHz-SX1280-EXPRESSLRS-Receiver/dp/B092J1VP6S/ref=sr_1_1?dib=eyJ2IjoiMSJ9.Pj9FzAahh8E8-VZoX7BwB8nCHCCzo-BURby38J70VDCgddZjKkc3nrHeLETWCuckJtx391YNrGUM93JCIVSp_Qf0RBFBsaGw6oL2sUIkudn1criYu_H7SSZlEgn5D18owlJfCdpv-c0TR35VSnIHpoBLNYD5oM4_GoRu6QW-rNCGFldvGt1TxuEPU_fRtWEAh0F0VM0nx2r9_2xs7T1Wz8Pl-aH-nPFGMpcM1JAmJ5bgHrp--v2NL9QqYXS1pY1CtdiBqCunHZ4HJkdBGOnwC4U6vTVTUO9mNXlfWBYn60E.Y8Q46UKlERnPa8SqlWPJr8e-FeIwB3e2JTeaWRa_dQ0&dib_tag=se&keywords=Happymodel+EP2+RX&qid=1718754806&sr=8-1)
+* 1x ESC(and its accessories), For example: [Amazon Link](https://www.amazon.com/SPYMINNPOO-Electronic-Controller-Connecting-Traversing/dp/B09TDCJW54/ref=sr_1_3?crid=LFMJWX6Y4FFK&dib=eyJ2IjoiMSJ9.X9zFgI6JkX7ODy4gAOiJ2s8lFTUg4qlndVDvnuCv9GCVOB7N8XAeMvb4Rx3QiXOlPPrKXW8q7BVO1IWvRZMqaNlRT9jvvp9YB_ucNHB8rs1BD4ESAaRMD4ZtRSKcWHLGvTkJrMYPsXlwYMfs3rTI7pjGcDfMTCkEHtETbqpEV-UBmiM5yi9eq5IX7xbtc0Tkd4ylPlhhZaxbZbU77WK-ybe_9kIwYVJfU02_ZEOIVZq4Dsam0j0-CPhPdfsP8M09yS-tU13UMqeH0y92mXKGPymdeBgh4YKs5xOg31klbLU.qIXwHZ1upK-gjo5AwQZtC65eHwJN3gTj4-R7YkW6Jbk&dib_tag=se&keywords=ESC+4+in+1&qid=1718755049&sprefix=esc+4+in+1%2Caps%2C92&sr=8-3)
+* 4x Motor, For example: [Amazon Link](https://www.amazon.com/dp/B07TK6WS1R?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* 4x Propeller, For example: [Amazon Link](https://www.amazon.com/3-Blade-high-Speed-Propellers-Racing-3052%EF%BC%88Black/dp/B08VFY1Q21/ref=sr_1_3?dib=eyJ2IjoiMSJ9.lj41CLw5ffceiAtCXbSHYu3kC5j0QLJsQZLacbE7S5cWjZIsh1pGFGgoUZ4SnqomTdoE5pxTfgJsc8hOsCOevY9YfaWcZavY40o01lw062UEv3bWc9Joik-e-AlOeT4zMha1BoOMfBl7BPdM3dovetD5PFQLA_FL5KvVYPcA8ci8zXp2BTD4oAVFD69-KUu-sZB4Hl03potxtit0I7jDbgvix-Z1BfObzj2LH0BpzvMzlAG1nldNqcs_PeVWdAxK7F9w5Q3WfB6iDTbirvTlgxLASyLFVPCB6cPYouym21M.O3e4vhQ_l-XUe86CbYR8jI49foNUyqw_cqIx8DsWn7A&dib_tag=se&keywords=3%2Binch%2Bpropellers&qid=1718755242&sr=8-3&th=1)
+* 2x 20 Pin Female Pinhead | 1x 10 Pin Female Pinhead: [Amazon Link](https://www.amazon.com/dp/B0B96WXT46?psc=1&ref=ppx_yo2ov_dt_b_product_details)
 
 
 ---
@@ -63,7 +62,15 @@ It is worth mentioning the direction of the propellers; the above shows one vali
 
 `TEST`: Let each motor rotate, check if all of them are rotating in the correct direction
 
-2. After making the motors are spinning in the right direction, install the propellers.
+2. After ensuring the motors are spinning in the right direction, install the propellers.
+
+
+# "Mother Board" Development and Manufacture
+
+The PCB was developed in KiCAD, and the EDA project files are located [here](https://github.com/MotionStudioCornell/JacksonDrone/tree/master/hardware). 
+
+
+
 
 
 
