@@ -80,7 +80,7 @@ int main()
   //it makes a lower tone beep followed by a higher tone beep
   arm_motor(&esc);
 
-  //set to be 30% thrust for all four motors
+  //set to be 30% throttle for all four motors
   motor_control(&esc, 30, 1);
   motor_control(&esc, 30, 2);
   motor_control(&esc, 30, 3);
