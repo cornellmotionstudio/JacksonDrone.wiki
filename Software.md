@@ -103,9 +103,9 @@ We are getting data from UART, and the data is presented under what's called the
 
 We have a radio structure to store the necessary information. An interrupt handler automatically processes the new UART data into the struct(it uses uart1).
 
-- radio_setup() takes in the radio struct,  pin_rx, and pin_tx to setup the radio.
+- `radio_setup()` takes in the radio struct,  pin_rx, and pin_tx to setup the radio.
 
-radio_irq_handler() is an IQR handler that reads the UART data and stores them in a buffer. It then processes the buffer by extracting useful information(such as the joystick's position). You should take a look at the original code to see how to print out all the data.
+- `radio_irq_handler()` is an IQR handler that reads the UART data and stores them in a buffer. It then processes the buffer by extracting useful information(such as the joystick's position). You should take a look at the original code to see how to print out all the data.
 
 ### Example
 The following code initializes the radio and sets up the IQR. And prints out the position of the left joystick in percentage.
@@ -273,9 +273,9 @@ An example to calculate the roll contribution to the final thrust:
 
 **Related files:** `Filter/leaky_LP.h`, `Filter/leaky_LP.c`
 
-- leaky_init() takes in the struct and the alpha value and sets the struct
+- `leaky_init()` takes in the struct and the alpha value and sets the struct
 
-- leaky_update() takes in the struct and the input and output array and computes the output
+- `leaky_update()` takes in the struct and the input and output array and computes the output
 
 ### Example
 
@@ -306,6 +306,76 @@ int main()
 }
 
 ```
+
+## PID Controller Library
+
+The controller library also includes the complementary filter for state estimation. 
+
+- `init_controller()` takes in the controller struct, complementary filter alpha value, timestep size, the PID parameters for pitch/roll, and the PID parameters for yaw. And sets up the structure.
+
+- `update_controller()` takes in the controller struct, and the **denoised** IMU data. It does the state estimation using a complementary filter and then updates the control throttle.
+
+### Example
+The following code sets up the controller, runs for fixed control loop timing, and prints out the throttle.
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include "pico/stdlib.h"
+#include "../lib/Control/controller.h"
+#include <math.h>
+#include <time.h>
+
+
+#define Default_Kp 0.2
+#define Default_Ki 10
+#define Default_Kd 0.015
+
+#define Default_yaw_Kp 0.2
+#define Default_yaw_Ki 10
+#define Default_yaw_Kd 0.015
+
+// controller
+static controller fc;
+
+// control cycle timing
+#define dT_ms 20
+#define dT_s dT_ms / 1000.0
+
+int main()
+
+{
+  // Serial
+  stdio_init_all();
+
+  init_controller(&fc, 0.98f, dT_s, Default_Kp, Default_Ki, Default_Kd, Default_yaw_Kp, Default_yaw_Ki, Default_yaw_Kd);
+
+  while (1)
+  {
+    absolute_time_t startTime = get_absolute_time();
+
+    //given some denoised imu data:
+    float wf[3];
+    float af[3];
+    update_controller(&fc, wf, af);
+    
+    printf("motor1: %.2, motor2: %.2, motor3: %.2, motor4: %.2 \n ", fc.u.t1,fc.u.t2,fc.u.t3,fc.u.t4);
+
+    absolute_time_t endTime = get_absolute_time();
+    int64_t time_diff_ms = absolute_time_diff_us(startTime, endTime) / 1000;
+    // to achieve a fixed control loop time, if possible
+    u_int32_t sleep_time_ms = dT_ms - time_diff_ms > 0 ? dT_ms - time_diff_ms : 0;
+    sleep_ms(sleep_time_ms);
+
+  }
+
+
+}
+
+```
+
+ 
+
 
 
 
