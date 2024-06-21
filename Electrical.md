@@ -67,7 +67,7 @@ It is worth mentioning the direction of the propellers; the above shows one vali
 
 # "Mother Board" Development and Manufacture
 
-Great Video for learning PCB design in KiCAD: [link](https://www.youtube.com/watch?v=aVUqaB0IMh4&list=PLXSyc11qLa1b9VA7nw8-DiLRXVhZ2iUN2&index=4)
+Great video for learning PCB design in KiCAD(everything you will need if you want to modify and manufacture the PCB!): [link](https://www.youtube.com/watch?v=aVUqaB0IMh4&list=PLXSyc11qLa1b9VA7nw8-DiLRXVhZ2iUN2&index=4)
 
 The PCB was developed in KiCAD, and the EDA project files are located [here](https://github.com/MotionStudioCornell/JacksonDrone/tree/master/hardware). 
 
